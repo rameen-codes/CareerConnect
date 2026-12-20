@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerConnect | Career Opportunities</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #F7F7F0;
+    color: #263B40;
+    line-height: 1.6;
+}
+
+header {
+    background: #fff;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5e5dc;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #344B4B;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #719C89;
+}
+
+main {
+    width: 86%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+.hero {
+    margin-bottom: 40px;
+}
+
+.hero small {
+    color: #719C89;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin: 10px 0;
+    line-height: 1.2;
+}
+
+.hero p {
+    color: #777;
+    margin: 12px 0 20px;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+input {
+    flex: 1;
+    min-width: 170px;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    outline-color: #719C89;
+}
+
+button {
+    border: none;
+    border-radius: 5px;
+    padding: 11px 16px;
+    background: #719C89;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #527B68;
+}
+
+.reset-btn {
+    background: #263B40;
+}
+
+section {
+    margin-bottom: 45px;
+    scroll-margin-top: 100px;
+}
+
+.section-heading {
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-size: 24px;
+}
+
+.section-heading p {
+    color: #888;
+    font-size: 13px;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    padding: 21px;
+    border-radius: 8px;
+    border: 1px solid #eaece6;
+    box-shadow: 0 3px 12px rgba(0,0,0,.04);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.08);
+}
+
+.tag {
+    display: inline-block;
+    background: #E4EEE7;
+    color: #527B68;
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: #888;
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+.card-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 17px;
+}
+
+.card-buttons button {
+    font-size: 11px;
+    padding: 9px 11px;
+}
+
+.save-btn {
+    background: #DCE9E0;
+    color: #345D4B;
+}
+
+.save-btn:hover {
+    background: #BBD5C4;
+}
+
+.remove-btn {
+    background: #f3e2df;
+    color: #984e45;
+}
+
+.remove-btn:hover {
+    background: #eac9c3;
+}
+
+.no-results {
+    background: white;
+    padding: 25px;
+    border-radius: 7px;
+    color: #777;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+.saved-count {
+    color: #719C89;
+    font-weight: bold;
+}
+
+.about {
+    background: #DCE9DF;
+    padding: 30px;
+    border-radius: 8px;
+}
+
+.about h2 {
+    margin-bottom: 10px;
+}
+
+.about p {
+    color: #52665B;
+    font-size: 14px;
+}
+
+footer {
+    background: #263B40;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+footer p {
+    font-size: 13px;
+    color: #D5DFDC;
+    margin-top: 5px;
+}
+
+/* Popup */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 9px;
+    width: 100%;
+    max-width: 430px;
+    position: relative;
+}
+
+.modal-content h2 {
+    margin-bottom: 12px;
+}
+
+.modal-content p {
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.close-btn {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    background: transparent;
+    color: #333;
+    font-size: 24px;
+    padding: 0;
+}
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 20px;
+    background: #263B40;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 6px;
+    display: none;
+    z-index: 20;
+    max-width: 300px;
+}
+
+@media(max-width: 750px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .card-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+}
+
+@media(max-width: 500px) {
+    main {
+        width: 92%;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box input {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">CareerConnect</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#jobs">Find Jobs</a>
+        <a href="#internships">Internships</a>
+        <a href="#saved">Saved Jobs</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<main>
+
+    <div class="hero" id="home">
+        <small>YOUR NEXT CHAPTER STARTS HERE</small>
+
+        <h1>Find work that moves you forward.</h1>
+
+        <p>
+            Discover meaningful opportunities and build
+            a career you're proud of.
+        </p>
+
+        <div class="search-box">
+            <input type="text" id="keyword"
+                placeholder="Job title or keyword">
+
+            <input type="text" id="location"
+                placeholder="Enter location">
+
+            <button id="searchBtn">Search Jobs</button>
+            <button class="reset-btn" id="resetBtn">Reset</button>
+        </div>
+    </div>
+
+    <section id="jobs">
+
+        <div class="section-heading">
+            <h2>Featured Opportunities</h2>
+            <p>Explore opportunities that match your goals.</p>
+        </div>
+
+        <div class="card-container" id="jobContainer"></div>
+
+    </section>
+
+    <section id="internships">
+
+        <div class="section-heading">
+            <h2>Explore Internships</h2>
+            <p>Start your professional journey with exciting opportunities.</p>
+        </div>
+
+        <div class="card-container" id="internContainer"></div>
+
+    </section>
+
+    <section id="saved">
+
+        <div class="section-heading">
+            <h2>My Saved Jobs</h2>
+            <p>
+                Your saved opportunities:
+                <span class="saved-count" id="savedCount">0</span>
+            </p>
+        </div>
+
+        <div class="card-container" id="savedContainer"></div>
+
+    </section>
+
+    <section id="about" class="about">
+
+        <h2>About CareerConnect</h2>
+
+        <p>
+            CareerConnect helps students and job seekers discover
+            meaningful opportunities and build their professional
+            future through career exploration and growth.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    <h3>CareerConnect</h3>
+    <p>Connecting Talent with Opportunities</p>
+    <p>&copy; 2026 CareerConnect. All Rights Reserved.</p>
+</footer>
+
+<!-- Details Popup -->
+
+<div class="modal" id="detailsModal">
+    <div class="modal-content">
+
+        <button class="close-btn" id="closeModal">×</button>
+
+        <h2 id="modalTitle"></h2>
+        <p id="modalDescription"></p>
+
+        <button id="modalSave">Save Job</button>
+
+    </div>
+</div>
+
+<!-- Notification -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+// Job information
+
+const jobs = [
+    {
+        id: 1,
+        title: "Frontend Developer",
+        company: "Tech Solutions",
+        location: "Islamabad",
+        type: "Full Time",
+        description: "Develop modern and responsive web interfaces using HTML, CSS and JavaScript."
+    },
+    {
+        id: 2,
+        title: "UI/UX Designer",
+        company: "Creative Studio",
+        location: "Lahore",
+        type: "Full Time",
+        description: "Create attractive user interfaces and improve digital user experiences."
+    },
+    {
+        id: 3,
+        title: "Python Developer",
+        company: "CodeWorks",
+        location: "Karachi",
+        type: "Remote",
+        description: "Develop applications and solve programming problems using Python."
+    }
+];
+
+// Internship information
+
+const internships = [
+    {
+        id: 101,
+        title: "Web Development Intern",
+        company: "Digital Solutions",
+        location: "Islamabad",
+        duration: "3 Months"
+    },
+    {
+        id: 102,
+        title: "Data Analyst Intern",
+        company: "DataTech",
+        location: "Lahore",
+        duration: "2 Months"
+    },
+    {
+        id: 103,
+        title: "Graphic Designer Intern",
+        company: "Creative Hub",
+        location: "Karachi",
+        duration: "3 Months"
+    }
+];
+
+// Load saved jobs from browser storage
+
+let savedJobs = JSON.parse(
+    localStorage.getItem("careerConnectSavedJobs") || "[]"
+);
+
+let currentJob = null;
+
+// Save data
+
+function storeSavedJobs() {
+    localStorage.setItem(
+        "careerConnectSavedJobs",
+        JSON.stringify(savedJobs)
+    );
+}
+
+// Notifications
+
+function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.style.display = "block";
+
+    setTimeout(() => {
+        toast.style.display = "none";
+    }, 2500);
+}
+
+// Check saved job
+
+function isSaved(id) {
+    return savedJobs.some(job => job.id === id);
+}
+
+// Create job card
+
+function createJobCard(job, savedSection = false) {
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = job.type;
+
+    const title = document.createElement("h3");
+    title.textContent = job.title;
+
+    const company = document.createElement("p");
+    company.textContent = job.company;
+
+    const location = document.createElement("p");
+    location.textContent = "Location: " + job.location;
+
+    const buttons = document.createElement("div");
+    buttons.className = "card-buttons";
+
+    const detailsBtn = document.createElement("button");
+    detailsBtn.textContent = "View Details";
+
+    detailsBtn.addEventListener("click", () => {
+        showDetails(job);
+    });
+
+    const saveBtn = document.createElement("button");
+
+    if (savedSection) {
+        saveBtn.textContent = "Remove";
+        saveBtn.className = "remove-btn";
+
+        saveBtn.addEventListener("click", () => {
+            toggleSave(job);
+        });
+
+    } else {
+        saveBtn.textContent = isSaved(job.id)
+            ? "Saved ✓"
+            : "Save Job";
+
+        saveBtn.className = "save-btn";
+
+        saveBtn.addEventListener("click", () => {
+            toggleSave(job);
+        });
+    }
+
+    buttons.append(detailsBtn, saveBtn);
+
+    card.append(tag, title, company, location, buttons);
+
+    return card;
+}
+
+// Display job listings
+
+function displayJobs(list = jobs) {
+
+    const container = document.getElementById("jobContainer");
+
+    container.innerHTML = "";
+
+    if (list.length === 0) {
+        container.innerHTML =
+            '<div class="no-results">No matching jobs found. Try another search.</div>';
+        return;
+    }
+
+    list.forEach(job => {
+        container.appendChild(createJobCard(job));
+    });
+
+}
+
+// Display internships
+
+function displayInternships() {
+
+    const container = document.getElementById("internContainer");
+
+    container.innerHTML = "";
+
+    internships.forEach(intern => {
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = "Internship";
+
+        const title = document.createElement("h3");
+        title.textContent = intern.title;
+
+        const company = document.createElement("p");
+        company.textContent = intern.company;
+
+        const location = document.createElement("p");
+        location.textContent = "Location: " + intern.location;
+
+        const duration = document.createElement("p");
+        duration.textContent = "Duration: " + intern.duration;
+
+        const applyBtn = document.createElement("button");
+        applyBtn.textContent = "Apply Now";
+
+        applyBtn.addEventListener("click", () => {
+            applyIntern(intern);
+        });
+
+        card.append(
+            tag,
+            title,
+            company,
+            location,
+            duration,
+            applyBtn
+        );
+
+        container.appendChild(card);
+
+    });
+
+}
+
+// Search jobs
+
+function searchJobs() {
+
+    const keyword = document.getElementById("keyword")
+        .value.toLowerCase().trim();
+
+    const location = document.getElementById("location")
+        .value.toLowerCase().trim();
+
+    const filtered = jobs.filter(job => {
+
+        const matchesKeyword =
+            job.title.toLowerCase().includes(keyword) ||
+            job.company.toLowerCase().includes(keyword);
+
+        const matchesLocation =
+            job.location.toLowerCase().includes(location);
+
+        return matchesKeyword && matchesLocation;
+
+    });
+
+    displayJobs(filtered);
+
+    document.getElementById("jobs").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+// Reset search
+
+function resetSearch() {
+
+    document.getElementById("keyword").value = "";
+    document.getElementById("location").value = "";
+
+    displayJobs(jobs);
+
+}
+
+// Save and remove jobs
+
+function toggleSave(job) {
+
+    if (isSaved(job.id)) {
+
+        savedJobs = savedJobs.filter(
+            item => item.id !== job.id
+        );
+
+        showToast("Job removed from saved jobs.");
+
+    } else {
+
+        savedJobs.push(job);
+
+        showToast("Job added to saved jobs!");
+
+    }
+
+    storeSavedJobs();
+
+    displayJobs();
+    displaySavedJobs();
+
+}
+
+// Display saved jobs
+
+function displaySavedJobs() {
+
+    const container = document.getElementById("savedContainer");
+
+    container.innerHTML = "";
+
+    document.getElementById("savedCount").textContent =
+        savedJobs.length;
+
+    if (savedJobs.length === 0) {
+
+        container.innerHTML =
+            '<div class="no-results">You have not saved any jobs yet. Explore opportunities and save your favourites!</div>';
+
+        return;
+
+    }
+
+    savedJobs.forEach(job => {
+        container.appendChild(createJobCard(job, true));
+    });
+
+}
+
+// Job details popup
+
+function showDetails(job) {
+
+    currentJob = job;
+
+    document.getElementById("modalTitle").textContent =
+        job.title;
+
+    document.getElementById("modalDescription").textContent =
+        job.description + " Company: " + job.company +
+        ". Location: " + job.location + ".";
+
+    document.getElementById("modalSave").textContent =
+        isSaved(job.id) ? "Remove Saved Job" : "Save Job";
+
+    document.getElementById("detailsModal").style.display = "flex";
+
+}
+
+// Save from popup
+
+function saveFromModal() {
+
+    if (!currentJob) return;
+
+    toggleSave(currentJob);
+
+    document.getElementById("modalSave").textContent =
+        isSaved(currentJob.id) ? "Remove Saved Job" : "Save Job";
+
+}
+
+// Close popup
+
+function closeModal() {
+
+    document.getElementById("detailsModal").style.display = "none";
+
+    currentJob = null;
+
+}
+
+// Internship application demo
+
+function applyIntern(intern) {
+
+    showToast(
+        "You selected " + intern.title +
+        ". This is a demo application."
+    );
+
+}
+
+// Connect buttons
+
+document.getElementById("searchBtn")
+    .addEventListener("click", searchJobs);
+
+document.getElementById("resetBtn")
+    .addEventListener("click", resetSearch);
+
+document.getElementById("closeModal")
+    .addEventListener("click", closeModal);
+
+document.getElementById("modalSave")
+    .addEventListener("click", saveFromModal);
+
+// Close popup by clicking outside
+
+document.getElementById("detailsModal")
+    .addEventListener("click", function(event) {
+
+        if (event.target === this) {
+            closeModal();
+        }
+
+    });
+
+// Initial website display
+
+displayJobs();
+displayInternships();
+displaySavedJobs();
+
+</script>
+
+</body>
+</html>
